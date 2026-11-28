@@ -1,22 +1,28 @@
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.KeyAdapter; // provides KeyAdapter for handling keyboard input
+import java.awt.event.KeyEvent; // provides KeyEvent for detecting which key was pressed or released
 
-/** Reads the keyboard. Remembers which driving keys are held so the game loop can ask each frame. */
+/**
+* Handles keyboard input and tracks which driving keys are being held.
+* The game loop checks these key states to control the player's car.
+*/
 public class InputHandler extends KeyAdapter {
-    private final GameManager game;
-    private boolean up, down, left, right;
+    private final GameManager game; // provides access to game actions and controls
+    private boolean up, down, left, right; // tracks whether each movement key is currently being held
 
-    public InputHandler(GameManager game) {
+    public InputHandler(GameManager game) { // receives and stores the GameManager reference
         this.game = game;
     }
 
+    // returns current state of each movement key
     public boolean isUp() { return up; }
     public boolean isDown() { return down; }
     public boolean isLeft() { return left; }
     public boolean isRight() { return right; }
 
+    // handles actions whenever a keyboard key is pressed
     @Override
     public void keyPressed(KeyEvent e) {
+        // checks which key was pressed
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP:
             case KeyEvent.VK_W:
