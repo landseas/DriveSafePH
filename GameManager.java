@@ -14,7 +14,6 @@ public class GameManager {
     public static final int FRAME_MS = 16;                       // one Timer tick
     public static final int LIMITED_MS = 60_000;
     private static final int PLAYER_Y_SCROLLING = 430;           // the car stays here while the road scrolls
-    private static final double MAX_CRUISE = 5.0;               // top road speed (px per frame), reached at about 2,050 m
 
     public static final String[] MENU_OPTIONS = {
         "Scenario: School Zone", "Scenario: Intersection", "Endless Mode", "Limited Mode (60 seconds)",
@@ -48,6 +47,8 @@ public class GameManager {
         detector.subscribe(score);
         detector.subscribe(hud);
         detector.subscribe(sound);
+
+        sound.playMusic("/sounds/music.wav");      // background music for the whole game
 
         showMenuBackground();
     }
@@ -119,7 +120,7 @@ public class GameManager {
     }
 
     private double getCruiseSpeed() {
-        return Math.min(MAX_CRUISE, 0.9 + distance / 5000.0);
+        return Math.min(3.2, 0.9 + distance / 5000.0);
     }
 
     /** The car stays in place and everything else moves down, so the road looks endless. */
