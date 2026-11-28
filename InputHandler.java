@@ -26,40 +26,41 @@ public class InputHandler extends KeyAdapter {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP:
             case KeyEvent.VK_W:
-                if (!up) game.moveMenu(-1);          // ignore key auto-repeat in the menu
-                up = true;
+                if (!up) game.moveMenu(-1); // moves menu selection up once
+                up = true; // marks up key as held
                 break;
             case KeyEvent.VK_DOWN:
             case KeyEvent.VK_S:
-                if (!down) game.moveMenu(1);
-                down = true;
+                if (!down) game.moveMenu(1); // moves menu selection down once
+                down = true; // marks down key as held
                 break;
             case KeyEvent.VK_LEFT:
-            case KeyEvent.VK_A:      left = true; break;
+            case KeyEvent.VK_A:      left = true; break; // enables left steering
             case KeyEvent.VK_RIGHT:
-            case KeyEvent.VK_D:      right = true; break;
-            case KeyEvent.VK_ENTER:  game.nextAction(); break;     // select, continue, or retry
-            case KeyEvent.VK_P:      game.togglePause(); break;
-            case KeyEvent.VK_ESCAPE: game.escape(); break;         // pause, or back from instructions
-            case KeyEvent.VK_R:      game.restartLevel(); break;
-            case KeyEvent.VK_Q:      game.quitToMenu(); break;
-            case KeyEvent.VK_M:      game.getSound().toggleMute(); break;
-            default: break;
+            case KeyEvent.VK_D:      right = true; break; // enables right steering
+            case KeyEvent.VK_ENTER:  game.nextAction(); break; // selects, continues, or retries
+            case KeyEvent.VK_P:      game.togglePause(); break; // pauses or resumes the game
+            case KeyEvent.VK_ESCAPE: game.escape(); break; // pause, or return from instructions
+            case KeyEvent.VK_R:      game.restartLevel(); break; // restart current level
+            case KeyEvent.VK_Q:      game.quitToMenu(); break; // returns to main menu
+            case KeyEvent.VK_M:      game.getSound().toggleMute(); break; // toggles game sound
+            default: break; // does nothing if the key has no assigned action
         }
     }
 
+    // handles movement keys when they are released
     @Override
     public void keyReleased(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP:
-            case KeyEvent.VK_W:      up = false; break;
+            case KeyEvent.VK_W:      up = false; break; // stops upward input
             case KeyEvent.VK_DOWN:
-            case KeyEvent.VK_S:      down = false; break;
+            case KeyEvent.VK_S:      down = false; break; // stops downward input
             case KeyEvent.VK_LEFT:
-            case KeyEvent.VK_A:      left = false; break;
+            case KeyEvent.VK_A:      left = false; break; // stops left steering
             case KeyEvent.VK_RIGHT:
-            case KeyEvent.VK_D:      right = false; break;
-            default: break;
+            case KeyEvent.VK_D:      right = false; break; // stops right steering
+            default: break; // ignores keys that do not control movement
         }
     }
 }
