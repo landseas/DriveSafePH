@@ -51,12 +51,17 @@ public class GamePanel extends JPanel implements ActionListener {
     @Override
     protected void paintComponent(Graphics g0) {
         super.paintComponent(g0); // clears previous frame before drawing updated one
-        Graphics2D g = (Graphics2D) g0; 
+        Graphics2D g = (Graphics2D) g0; // converts Graphics into Graphics2D, to provide additional drawing features
+        // enables anti-aliasing to make shapes and lines look smoother
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        road.draw(g, game);
+        road.draw(g, game); // delegates road drawing to the RoadRender class
+        // draws all entities currently managed by the game
+        // each entity can have its own implementation of draw()
         for (Entity en : game.getEntities()) en.draw(g);   // polymorphism
-        game.getPlayer().draw(g);
+        game.getPlayer().draw(g); // draw player's car
+        // draws HUD: displays information about the current game
+        // the GameManager is passed so the HUD can access game information
         game.getHud().draw(g, game);
     }
 }
